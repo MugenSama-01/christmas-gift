@@ -2933,6 +2933,8 @@ class VisualNovel {
     // 3. Update Gojo Satoru Sprite, Scale, Entrance & Teleport
     if (step.gojoVisible && step.gojoSprite) {
       this.gojoContainer.classList.remove('hidden');
+      const isButlerSprite = step.gojoSprite.includes('butler');
+      this.gojoContainer.classList.toggle('raised-sprite', !isButlerSprite);
 
       // Gojo teleport vanish & flash back in (Scene 2-1 retail shopping)
       if (step.teleportFlash) {

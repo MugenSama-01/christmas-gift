@@ -31,12 +31,25 @@
   user-select: none;
 }
 
+html {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--color-bg-dark);
+}
+
 body {
   background-color: var(--color-bg-dark);
   font-family: var(--primary-font);
   color: var(--text-main);
-  height: 100vh;
-  width: 100vw;
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -389,6 +402,7 @@ body {
 
 .character-container.gojo-slot {
   position: relative;
+  bottom: 0;
   height: 82vh;
   max-height: 850px;
   display: flex;
@@ -396,8 +410,16 @@ body {
   justify-content: center;
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+              bottom 0.35s ease,
               filter 0.5s ease;
   transform-origin: bottom center;
+}
+
+/* Raise non-butler Gojo sprites higher so face stays clear above the dialogue box */
+.character-container.gojo-slot.raised-sprite {
+  bottom: 11%;
+  height: 80%;
+  max-height: 820px;
 }
 
 .character-sprite {
@@ -1248,9 +1270,26 @@ body {
 }
 
 /* ==========================================================================
+   MOBILE & TOUCH VIEWPORT EDGE-TO-EDGE FILL (NO TOP BLACK BAR)
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse), screen and (max-width: 900px) {
+  .vn-container {
+    position: fixed;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    aspect-ratio: unset !important;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
    TABLET & GENERAL RESPONSIVE (Max-width: 900px)
    ========================================================================== */
-@media (max-width: 900px) and (min-height: 551px) {
+@media (max-width: 900px) and (min-height: 601px) {
   .quick-nav {
     padding: 12px 16px;
   }
@@ -1288,12 +1327,17 @@ body {
     height: 70vh;
     padding-right: 0;
   }
+
+  .character-container.gojo-slot.raised-sprite {
+    bottom: 16%;
+    height: 70%;
+  }
 }
 
 /* ==========================================================================
-   MOBILE LANDSCAPE MODE OPTIMIZATIONS (Height <= 550px)
+   MOBILE LANDSCAPE MODE OPTIMIZATIONS (Height <= 600px)
    ========================================================================== */
-@media screen and (orientation: landscape) and (max-height: 550px) {
+@media screen and (orientation: landscape) and (max-height: 600px) {
   body {
     padding: 0;
     margin: 0;
@@ -1301,10 +1345,10 @@ body {
 
   /* Fill entire screen edge-to-edge without black letterbox bars */
   .vn-container {
-    width: 100vw !important;
-    width: 100dvw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
+    position: fixed;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
     max-width: 100% !important;
     max-height: 100% !important;
     aspect-ratio: unset !important;
@@ -1348,12 +1392,22 @@ body {
     max-height: 85vh;
   }
 
+  .character-container.gojo-slot.raised-sprite {
+    bottom: 20%;
+    height: 76%;
+    max-height: 78%;
+  }
+
   .character-sprite {
     max-width: 420px;
   }
 
   .gojo-slot.zoomed {
     transform: translateY(-12px) scale(1.16);
+  }
+
+  .gojo-slot.raised-sprite.zoomed {
+    transform: translateY(-4px) scale(1.10);
   }
 
   /* Center Stage Item Prop in Mobile Landscape */
