@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Christmas Eve in Shibuya - Visual Novel</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Main VN Viewport Container -->
+  <div id="vn-container" class="vn-container">
+    
+    <!-- Background Layer with Shibuya Snow -->
+    <div id="bg-layer" class="bg-layer"></div>
+
+    <!-- Festive Snow Particle Canvas -->
+    <canvas id="snow-canvas" class="snow-canvas"></canvas>
+
+    <!-- Ambient Neon & Vignette Glow Overlay -->
+    <div class="ambient-overlay"></div>
+
+    <!-- Screen Flash / Shake FX Overlay -->
+    <div id="fx-overlay" class="fx-overlay"></div>
+
+    <!-- Character Stage for Gojo Satoru & Props -->
+    <div id="stage" class="stage">
+      <div id="gojo-container" class="character-container gojo-slot hidden">
+        <img id="gojo-sprite" class="character-sprite" src="" alt="Satoru Gojo">
+        <div class="infinity-aura"></div>
+      </div>
+      <div id="prop-container" class="prop-container hidden">
+        <img id="prop-image" class="prop-image" src="" alt="Item Prop">
+      </div>
+    </div>
+
+    <!-- Top Quick Navigation & Settings Bar -->
+    <header class="quick-nav">
+      <div class="vn-title">
+        <span id="scene-badge" class="title-badge">SCENE 1</span>
+        <span id="scene-title-text" class="title-text">Shibuya Scramble Crossing</span>
+      </div>
+      <div class="quick-controls">
+        <button id="btn-auto" class="control-btn" title="Toggle Auto-Play">Auto: OFF</button>
+        <button id="btn-skip" class="control-btn" title="Fast Forward">Skip</button>
+        <button id="btn-log" class="control-btn" title="Dialogue Backlog">Log</button>
+        <button id="btn-save" class="control-btn" title="Quick Save to Browser">Save</button>
+        <button id="btn-load" class="control-btn" title="Quick Load">Load</button>
+        <button id="btn-mute" class="control-btn" title="Mute/Unmute Procedural Audio">Sound: ON</button>
+        <button id="btn-fullscreen" class="control-btn" title="Toggle Fullscreen">⛶ Full</button>
+        <button id="btn-restart" class="control-btn" title="Restart Scene">Restart</button>
+      </div>
+    </header>
+
+    <!-- Dialogue Box Area (Clickable to advance) -->
+    <main id="dialogue-area" class="dialogue-area">
+      <!-- Protagonist Portrait & Status (Bottom Left) -->
+      <div id="protagonist-box" class="protagonist-box">
+        <div class="protagonist-frame">
+          <img id="protagonist-portrait" class="protagonist-img" src="assets/chars/sis/normal1.png" alt="Protagonist">
+        </div>
+        <div class="protagonist-tag">
+          <span id="protagonist-name">You</span>
+        </div>
+      </div>
+
+      <!-- Dialogue Window Box -->
+      <div id="dialogue-window" class="dialogue-window">
+        <!-- Speaker Badge Header -->
+        <div class="speaker-row">
+          <div id="speaker-badge" class="speaker-badge narrator-badge">Narrator</div>
+          <div class="type-hint">Click or press [SPACE] to continue</div>
+        </div>
+
+        <!-- Dialogue Text Body -->
+        <div class="dialogue-content">
+          <p id="dialogue-text" class="dialogue-text"></p>
+        </div>
+
+        <!-- Continuation Indicator Chevron -->
+        <div id="next-indicator" class="next-indicator">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 16.5l-8-8h16z"/>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <!-- Route Choice Decision Overlay (Triggered at Scene 1 Climax) -->
+    <div id="choice-modal" class="choice-modal hidden">
+      <div class="choice-backdrop"></div>
+      <div class="choice-panel">
+        <div class="choice-header">
+          <span class="sparkle">❄</span>
+          <h2>Where do you want to take Gojo-sensei?</h2>
+          <span class="sparkle">❄</span>
+        </div>
+        <p class="choice-subtitle">"You're in charge of the route. What's the plan?"</p>
+        
+        <div class="choice-list">
+          <button id="choice-shopping" class="choice-card" data-route="branch_shopping">
+            <div class="choice-icon">🛍️</div>
+            <div class="choice-info">
+              <h3>"Let's go shopping! (Hope you brought your wallet.)"</h3>
+              <p>&rarr; Routes to branch_shopping</p>
+            </div>
+          </button>
+
+          <button id="choice-butler" class="choice-card" data-route="branch_butler">
+            <div class="choice-icon">☕</div>
+            <div class="choice-info">
+              <h3>"I really want to go to a Butler Cafe!"</h3>
+              <p>&rarr; Routes to branch_butler</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Choice Modal (Dynamic for Scene 2-1 and Scene 2-2) -->
+    <div id="mini-choice-modal" class="choice-modal hidden">
+      <div class="choice-backdrop"></div>
+      <div class="choice-panel mini-panel">
+        <div class="choice-header">
+          <span id="mini-choice-icon-left" class="sparkle">✨</span>
+          <h2 id="mini-choice-title">Make Your Choice</h2>
+          <span id="mini-choice-icon-right" class="sparkle">👗</span>
+        </div>
+        <p id="mini-choice-subtitle" class="choice-subtitle">"I command it as your sensei for the evening."</p>
+        
+        <div id="mini-choice-list" class="choice-list">
+          <button id="choice-tag" class="choice-card" data-choice="tag">
+            <div class="choice-icon">🏷️</div>
+            <div class="choice-info">
+              <h3>Check the price tag</h3>
+              <p>"Wait, this has way too many zeroes!!"</p>
+            </div>
+          </button>
+
+          <button id="choice-laugh" class="choice-card" data-choice="laugh">
+            <div class="choice-icon">😂</div>
+            <div class="choice-info">
+              <h3>Laugh at the coat</h3>
+              <p>"Are you seriously making me wear this?"</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Epilogue / Scene Conclusion Modal -->
+    <div id="epilogue-modal" class="epilogue-modal hidden">
+      <div class="epilogue-card">
+        <div class="card-glow"></div>
+        <div class="epilogue-content">
+          <span id="epilogue-badge" class="epilogue-badge">SCENE 1 COMPLETED</span>
+          <h2 id="epilogue-title">Destination Chosen!</h2>
+          <div class="epilogue-avatar">
+            <img id="epilogue-gojo" src="assets/chars/gojo/gojo_grin1.png" alt="Gojo Grin">
+          </div>
+          <p id="epilogue-quote" class="epilogue-quote"></p>
+          <div class="epilogue-footer">
+            <button id="btn-epilogue-next" class="action-btn highlight hidden">Board Train (Scene 3) &rarr;</button>
+            <button id="btn-epilogue-replay" class="action-btn">Replay Scene</button>
+            <button id="btn-epilogue-scene1" class="action-btn secondary">Scene 1</button>
+            <button id="btn-epilogue-backlog" class="action-btn secondary">Log</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dialogue Backlog / History Modal -->
+    <div id="backlog-modal" class="backlog-modal hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3>Dialogue History (Backlog)</h3>
+          <button id="btn-close-backlog" class="close-btn" title="Close [ESC]">&times;</button>
+        </div>
+        <div id="backlog-list" class="backlog-list"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification for Save/Load -->
+    <div id="toast" class="toast hidden">State Saved!</div>
+
+    <!-- Final Picture Fullscreen Ending Screen -->
+    <div id="final-pic-screen" class="final-pic-screen hidden">
+      <img src="assets/backg/final_pic.png" alt="Final Picture">
+    </div>
+
+  </div>
+
+  <!-- Mobile Portrait Orientation Warning Prompt -->
+  <div id="rotate-prompt" class="rotate-prompt">
+    <div class="rotate-phone-anim">
+      <div class="phone-body">
+        <div class="phone-screen-line"></div>
+      </div>
+      <div class="rotate-arrow-badge">↻</div>
+    </div>
+    <h2 class="rotate-title">Please Rotate Your Device</h2>
+    <p class="rotate-desc">This visual novel is optimized for <strong>Landscape Mode</strong>.<br>Turn your phone sideways for the full cinematic experience!</p>
+    <button id="btn-dismiss-rotate" class="dismiss-rotate-btn">Play in Portrait Anyway</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
