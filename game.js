@@ -890,7 +890,7 @@ const SCENE_3_SCRIPT = [
     gojoSprite: "assets/chars/gojo/gojo_tease1.png",
     gojoVisible: true,
     gojoScale: "normal",
-    bg: "assets/backg/train_interior2.png",
+    bg: "assets/backg/train_interior3.png",
     bgm: "assets/music/bgm_train_ambiance.mp3",
     sfx: "doors_close",
     trainMode: true,
@@ -1056,7 +1056,7 @@ const SCENE_3_SCRIPT = [
     gojoVisible: true,
     gojoScale: "normal",
     bg: "assets/backg/bg_akiba_arcade.png",
-    bgm: "assets/music/arcade_bgm.mp3",
+    bgm: "assets/music/soft_gaming.mp3",
     sfx: "doors_open",
     fadeTransition: true,
     trainMode: false,
@@ -1143,7 +1143,7 @@ const SCENE_4_SCRIPT = [
     gojoVisible: true,
     gojoScale: "normal",
     bg: "assets/backg/arcade_clow.png",
-    bgm: "assets/music/arcade_bgm.mp3",
+    bgm: "assets/music/soft_gaming.mp3",
     arcadeClawMode: true,
     fadeTransition: true
   },
@@ -2442,9 +2442,6 @@ class VisualNovel {
     // Sprites & Portraits
     this.gojoContainer = document.getElementById('gojo-container');
     this.gojoSprite = document.getElementById('gojo-sprite');
-    this.protagonistBox = document.getElementById('protagonist-box');
-    this.protagonistPortrait = document.getElementById('protagonist-portrait');
-    this.protagonistName = document.getElementById('protagonist-name');
 
     // Dialogue Elements
     this.dialogueArea = document.getElementById('dialogue-area');
@@ -2472,6 +2469,7 @@ class VisualNovel {
     this.btnMute = document.getElementById('btn-mute');
     this.btnFullscreen = document.getElementById('btn-fullscreen');
     this.btnRestart = document.getElementById('btn-restart');
+    this.btnFinalRestart = document.getElementById('btn-final-restart');
     this.btnCloseBacklog = document.getElementById('btn-close-backlog');
     this.rotatePrompt = document.getElementById('rotate-prompt');
     this.btnDismissRotate = document.getElementById('btn-dismiss-rotate');
@@ -2541,7 +2539,7 @@ class VisualNovel {
       'assets/backg/bg_shibuya_snow.jpg',
       'assets/backg/shop.jpg',
       'assets/backg/butler-cafe.jpg',
-      'assets/backg/train_interior2.png',
+      'assets/backg/train_interior3.png',
       'assets/backg/bg_akiba_arcade.png',
       'assets/backg/arcade_clow.png',
       'assets/backg/arcade_air_hockey.png',
@@ -2555,12 +2553,7 @@ class VisualNovel {
       'assets/chars/gojo/gojo_grin1.png',
       'assets/chars/gojo/gojo_butler_grin1.png',
       'assets/chars/gojo/gojo_butler_smrik1.png',
-      'assets/chars/gojo/gojo_soft_smile1.png',
-      'assets/chars/sis/normal1.png',
-      'assets/chars/sis/suprised1.png',
-      'assets/chars/sis/blush1.png',
-      'assets/chars/sis/smile1.png',
-      'assets/chars/sis/lhough1.png'
+      'assets/chars/gojo/gojo_soft_smile1.png'
     ];
     imagesToPreload.forEach(src => {
       const img = new Image();
@@ -2654,6 +2647,24 @@ class VisualNovel {
       e.stopPropagation();
       this.restartScene();
     });
+
+    if (this.btnFinalRestart) {
+      this.btnFinalRestart.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.sound.playClick();
+        this.chosenRoute = 'shopping';
+        this.dialogueHistory = [];
+        if (this.backlogList) this.backlogList.innerHTML = '';
+        this.skipMode = false;
+        this.autoPlay = false;
+        if (this.btnSkip) this.btnSkip.classList.remove('active');
+        if (this.btnAuto) {
+          this.btnAuto.textContent = "Auto: OFF";
+          this.btnAuto.classList.remove('active');
+        }
+        this.loadScene('scene1', 0);
+      });
+    }
 
     // Route Choice Buttons
     const choiceShopping = document.getElementById('choice-shopping') || document.querySelector('[data-route="branch_shopping"]');
@@ -2860,7 +2871,7 @@ class VisualNovel {
     } else if (isButler) {
       this.bgLayer.style.backgroundImage = `url('assets/backg/butler-cafe.jpg')`;
     } else if (isTrain) {
-      this.bgLayer.style.backgroundImage = `url('assets/backg/train_interior2.png')`;
+      this.bgLayer.style.backgroundImage = `url('assets/backg/train_interior3.png')`;
     } else if (isArcadeClaw) {
       this.bgLayer.style.backgroundImage = `url('assets/backg/arcade_clow.png')`;
     } else if (isAirHockey) {
@@ -2919,15 +2930,15 @@ class VisualNovel {
       this.speakerBadge.classList.add('narrator-badge');
     }
 
-    // 2. Update Protagonist Portrait Expression & Blush
-    if (step.protagonistSprite) {
+    // 2. Update Protagonist Portrait Expression & Blush (if element exists)
+    if (this.protagonistPortrait && step.protagonistSprite) {
       this.protagonistPortrait.src = step.protagonistSprite;
     }
-    const frame = this.protagonistBox.querySelector('.protagonist-frame');
-    if (step.protagonistBlush) {
-      frame.classList.add('blushing');
-    } else {
-      frame.classList.remove('blushing');
+    if (this.protagonistBox) {
+      const frame = this.protagonistBox.querySelector('.protagonist-frame');
+      if (frame) {
+        frame.classList.toggle('blushing', !!step.protagonistBlush);
+      }
     }
 
     // 3. Update Gojo Satoru Sprite, Scale, Entrance & Teleport

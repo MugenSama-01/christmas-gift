@@ -180,7 +180,7 @@ body {
 
 /* Train Interior Mode Atmosphere & Background */
 .vn-container.train-mode .bg-layer {
-  background-image: url('assets/backg/train_interior2.png');
+  background-image: url('assets/backg/train_interior3.png');
   background-size: cover;
   background-position: center center;
   filter: brightness(0.95) contrast(1.05);
@@ -560,7 +560,6 @@ body {
   display: flex;
   align-items: flex-end;
   padding: 0 40px 30px 40px;
-  gap: 25px;
   cursor: pointer;
   pointer-events: auto;
 }
@@ -1425,7 +1424,6 @@ body {
   /* Dialogue Area & Protagonist Avatar */
   .dialogue-area {
     padding: 0 max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-    gap: 10px;
   }
 
   .protagonist-box {
@@ -1628,6 +1626,42 @@ body {
   height: 100%;
   object-fit: contain;
   display: block;
+}
+
+.final-restart-btn {
+  position: absolute;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  right: max(24px, env(safe-area-inset-right));
+  z-index: 5;
+  background: rgba(12, 18, 32, 0.78);
+  color: var(--text-main);
+  border: 1.5px solid rgba(44, 230, 255, 0.55);
+  font-family: var(--primary-font);
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(44, 230, 255, 0.25);
+  transition: var(--transition-smooth);
+}
+
+.final-restart-btn:hover {
+  background: var(--color-gojo-cyan);
+  color: #050b14;
+  border-color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(44, 230, 255, 0.55);
+}
+
+@media screen and (orientation: landscape) and (max-height: 600px), screen and (max-width: 900px) {
+  .final-restart-btn {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    right: max(14px, env(safe-area-inset-right));
+    font-size: 0.78rem;
+    padding: 7px 15px;
+  }
 }
 
 .vn-container.final-pic-mode .quick-nav,
